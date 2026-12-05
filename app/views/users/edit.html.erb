@@ -1,0 +1,47 @@
+<div class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
+  <div class="col-12 col-md-8 col-lg-6">
+    
+    <div class="mb-3">
+      <%= link_to "← マイページに戻る", user_path(@user), class: "text-decoration-none fw-bold text-secondary small" %>
+    </div>
+
+    <div class="card border-0 shadow-lg rounded-4 p-4 p-sm-5 bg-white">
+      <h3 class="fw-black text-gradient-bright text-center mb-4">プロフィールを編集 ✨</h3>
+
+      <%= form_with model: @user, local: true do |f| %>
+        
+        <!-- アイコン画像アップロード -->
+        <div class="mb-4 text-center">
+          <div class="mb-2">
+            <% if @user.avatar.attached? %>
+              <%= image_tag @user.avatar, class: "rounded-4 border border-3 border-warning", style: "width: 88px; height: 88px; aspect-ratio: 1 / 1; object-fit: cover;" %>
+            <% else %>
+              <div class="rounded-4 bg-warning text-white d-inline-flex align-items-center justify-content-center fw-black" style="width: 88px; height: 88px; font-size: 2rem;">
+              <%= @user.username.first.upcase %>
+              </div>
+            <% end %>
+        </div>
+
+          </div>
+          <%= f.label :avatar, "アイコン画像を変更する", class: "form-label small fw-bold text-warning-emphasis cursor-pointer" %>
+          <%= f.file_field :avatar, accept: "image/*", class: "form-control form-control-sm bg-light border-0" %>
+        </div>
+
+        <!-- 名前変更 -->
+        <div class="mb-3">
+          <%= f.label :username, "名前（ユーザー名）", class: "form-label small fw-black text-secondary" %>
+          <%= f.text_field :username, required: true, class: "form-control bg-light border-0 rounded-3 py-2" %>
+        </div>
+
+        <!-- 自己紹介文 -->
+        <div class="mb-4">
+          <%= f.label :bio, "自己紹介文", class: "form-label small fw-black text-secondary" %>
+          <%= f.text_area :bio, rows: 4, placeholder: "よくやる失敗や、趣味などを自由に書いてね！", class: "form-control bg-light border-0 rounded-3 p-3", style: "resize: none;" %>
+        </div>
+
+        <%= f.submit "変更を保存する ✨", class: "btn btn-bright btn-lg w-100 py-2.5 shadow-sm" %>
+      <% end %>
+    </div>
+
+  </div>
+</div>

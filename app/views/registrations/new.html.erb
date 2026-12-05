@@ -1,0 +1,76 @@
+<div class="row justify-content-center py-5">
+  <div class="col-12 col-md-6 col-lg-5">
+    
+    <!-- 💥 フォームカード -->
+    <div class="card border-0 shadow-lg rounded-4 p-4 p-sm-5 bg-white">
+      
+      <div class="text-center mb-4">
+        <div class="text-gradient-bright fs-1 mb-2"><i class="fa-solid fa-user-plus"></i></div>
+        <h2 class="fw-black text-dark mb-1">新しくはじめる 🚀</h2>
+        <p class="text-secondary small fw-medium">名前とメールを入力して、やらかしを笑いに変えよう！</p>
+      </div>
+
+      <%= form_with model: @user, url: registrations_path, local: true do |f| %>
+        
+        <!-- ⚠️ エラーメッセージ表示エリア -->
+        <% if @user.errors.any? %>
+          <div class="alert alert-danger border-0 rounded-3 p-3 mb-4 small fw-bold" role="alert">
+            <% @user.errors.full_messages.each do |message| %>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <i class="fa-solid fa-circle-exclamation text-danger"></i>
+                <span><%= message %></span>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+
+        <!-- 👤 名前（ユーザー名）入力欄 -->
+        <div class="mb-3">
+          <%= f.label :username, "名前（ユーザー名）", class: "form-label small fw-black text-secondary mb-1" %>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 text-secondary"><i class="fa-solid fa-user"></i></span>
+            <%= f.text_field :username, required: true, autofocus: true, placeholder: "やらかし太郎", class: "form-control bg-light border-start-0 py-2.5" %>
+          </div>
+          <div class="form-text text-muted" style="font-size: 0.75rem;">※ アプリ内で表示されるあなたの名前です（後から変更可能）</div>
+        </div>
+
+        <!-- ✉️ メールアドレス入力欄 -->
+        <div class="mb-3">
+          <%= f.label :email_address, "メールアドレス", class: "form-label small fw-black text-secondary mb-1" %>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 text-secondary"><i class="fa-solid fa-envelope"></i></span>
+            <%= f.email_field :email_address, required: true, autocomplete: "email", placeholder: "yarakashi@example.com", class: "form-control bg-light border-start-0 py-2.5" %>
+          </div>
+        </div>
+
+        <!-- 🔒 パスワード入力欄 -->
+        <div class="mb-3">
+          <%= f.label :password, "パスワード", class: "form-label small fw-black text-secondary mb-1" %>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 text-secondary"><i class="fa-solid fa-lock"></i></span>
+            <%= f.password_field :password, required: true, autocomplete: "new-password", placeholder: "6文字以上の半角英数字", class: "form-control bg-light border-start-0 py-2.5" %>
+          </div>
+        </div>
+
+        <!-- 🔒 パスワード確認入力欄 -->
+        <div class="mb-4">
+          <%= f.label :password_confirmation, "パスワード（確認用）", class: "form-label small fw-black text-secondary mb-1" %>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 text-secondary"><i class="fa-solid fa-shield-stroke"></i></span>
+            <%= f.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "もう一度入力してください", class: "form-control bg-light border-start-0 py-2.5" %>
+          </div>
+        </div>
+
+        <!-- 🚀 登録ボタン -->
+        <%= f.submit "登録する", class: "btn btn-bright btn-lg w-100 py-2.5 shadow-sm mb-3 cursor-pointer" %>
+
+      <% end %>
+
+      <div class="text-center pt-2">
+        <%= link_to "すでにアカウントをお持ちの方（ログイン）", new_session_path, class: "small fw-bold text-warning-emphasis text-decoration-none" %>
+      </div>
+
+    </div>
+
+  </div>
+</div>

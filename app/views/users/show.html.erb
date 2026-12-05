@@ -1,0 +1,103 @@
+<!-- ☀️ マイページ専用ミニヘッダー -->
+<nav class="navbar navbar-light bg-white border-bottom sticky-top py-2 shadow-sm mb-4">
+  <div class="container d-flex align-items-center justify-content-between" style="max-width: 800px;">
+    <%= link_to root_path, class: "text-decoration-none fw-black text-dark d-flex align-items-center gap-2" do %>
+      <span>←</span>
+      <span>タイムラインに戻る</span>
+    <% end %>
+    <span class="fw-black text-gradient-bright">YARAKASHILOG</span>
+  </div>
+</nav>
+
+<div class="container pb-5" style="max-width: 800px;">
+  
+  <!-- 👤 Twitter風プロフィールカード -->
+  <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white mb-4">
+    <!-- カバー画像エリア（ビタミンカラーグラデーション） -->
+    <div class="bg-gradient-bright" style="height: 140px;"></div>
+    
+    <div class="card-body px-4 pb-4 pt-0 position-relative">
+      <div class="d-flex justify-content-between align-items-end mb-3" style="margin-top: -48px;">
+        
+        <!-- 丸いアイコン表示 -->
+        <% if @user.avatar.attached? %>
+          <%= image_tag @user.avatar, class: "rounded-4 border border-4 border-white shadow-sm bg-white", style: "width: 96px; height: 96px; aspect-ratio: 1 / 1; object-fit: cover;" %>
+        <% else %>
+          <div class="rounded-4 border border-4 border-white bg-warning text-white d-flex align-items-center justify-content-center fw-black shadow-sm" style="width: 96px; height: 96px; font-size: 2.5rem;">
+        <%= @user.username.first.upcase %>
+          </div>
+        <% end %>
+
+
+        <!-- 本人なら編集ボタンを表示 -->
+        <% if @user == Current.user %>
+          <%= link_to "プロフィールを編集", edit_user_path(@user), class: "btn btn-outline-bright btn-sm px-4 py-2" %>
+        <% end %>
+      </div>
+
+      <!-- ユーザー名と投稿数 -->
+      <h4 class="fw-black text-dark mb-1"><%= @user.username %></h4>
+      <div class="text-muted small fw-bold mb-3">
+        💥 やらかし数：<span class="text-dark"><%= @posts.count %></span> 件
+      </div>
+
+      <!-- 自己紹介文 -->
+      <% if @user.bio.present? %>
+        <p class="text-secondary mb-0 small fw-medium" style="line-height: 1.6; white-space: pre-wrap;"><%= @user.bio %></p>
+      <% else %>
+        <p class="text-muted mb-0 small fst-italic">まだ自己紹介文がありません。「プロフィールを編集」から書いてみよう！</p>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- 📋 自分のやらかし投稿一覧 -->
+  <h5 class="fw-black text-dark mb-3 px-1"><%= @user.username %> のやらかし履歴</h5>
+  
+  <div class="d-flex flex-column gap-3">
+    <% if @posts.any? %>
+      <% @posts.each do |post| %>
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+          <div class="d-flex gap-3">
+            <% if @user.avatar.attached? %>
+              <%= image_tag @user.avatar, class: "rounded-3 flex-shrink-0", style: "width: 48px; height: 48px; aspect-ratio: 1 / 1; object-fit: cover;" %>
+            <% else %>
+                <div class="rounded-3 bg-gradient-bright text-white d-flex align-items-center justify-content-center fw-black shadow-sm flex-shrink-0" style="width: 48px; height: 48px; font-size: 1.2rem;">
+              <%= @user.username.first.upcase %>
+                </div>
+              <% end %>
+
+            
+            <div class="flex-grow-1">
+              <div class="d-flex align-items-center justify-content-between mb-1">
+                <div>
+                  <span class="fw-black text-dark"><%= @user.username %></span>
+                  <span class="text-muted small ms-2"><%= time_ago_in_words(post.created_at) %>前</span>
+                </div>
+                <% badge_class = post.severity.include?("大") ? "bg-danger text-white" : "bg-warning text-warning-emphasis" %>
+                <span class="badge <%= badge_class %> fw-black px-2.5 py-1.5 rounded-3">💥 <%= post.severity %></span>
+              </div>
+              
+              <p class="text-secondary mb-3 fw-medium" style="line-height: 1.6; white-space: pre-wrap;"><%= post.content %></p>
+              
+              <div class="d-flex align-items-center justify-content-between small fw-bold text-muted">
+                <div class="d-flex gap-4">
+                  <span>😂 笑って許す</span>
+                  <span>💪 元気出して！</span>
+                </div>
+                <% if post.user == Current.user %>
+                  <%= button_to "削除", post_path(post), method: :delete, form: { class: "d-inline m-0" }, class: "btn btn-link text-danger text-decoration-none p-0 small" %>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="card border-0 shadow-sm rounded-4 p-5 bg-white text-center text-muted">
+        <p class="fw-bold mb-1">まだやらかし履歴がありません！</p>
+        <p class="small mb-0">タイムラインに戻って、最初のエピソードを投稿してみましょう！✨</p>
+      </div>
+    <% end %>
+  </div>
+
+</div>

@@ -1,0 +1,38 @@
+<div class="row justify-content-center text-center">
+  <div class="col-12 col-md-10 col-lg-8">
+    
+    <!--  ロゴ & メインキャッチコピー -->
+    <div class="mb-5">
+      <div class="display-1 fw-black text-gradient-bright mb-2" style="font-size: 3.5rem;">
+        <i class="fa-solid fa-explosion"></i> YARAKASHILOG
+      </div>
+      <h1 class="display-5 fw-black text-dark tracking-wide mb-3">
+        ようこそ、YARAKADHILOGへ
+      </h1>
+      <h3 class="fw-bold text-secondary mb-4 fs-4">
+        〜 ここでやらかしたことを笑い飛ばそう 〜
+      </h3>
+      <p class="text-secondary mx-auto mb-0" style="max-w-xl: 550px; font-size: 1.05rem; line-height: 1.6;">
+        日常のトホホな失敗をシェアして、みんなで笑って、励まし合って、明日からまた元気に生きるためのポジティブなSNSです。
+      </p>
+    </div>
+
+    <!--  アクションボタン（新規登録 / ログイン） -->
+    <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mx-auto mb-5" style="max-w-md: 480px;">
+      <%= link_to new_registration_path, class: "btn btn-bright btn-lg py-3 px-4 shadow-sm flex-fill" do %>
+        <i class="fa-solid fa-user-plus me-1"></i> 新しくはじめる（新規登録）
+      <% end %>
+      <%= link_to new_session_path, class: "btn btn-outline-bright btn-lg py-3 px-4 shadow-sm flex-fill" do %>
+        <i class="fa-solid fa-right-to-bracket me-1"></i> ログインする
+      <% end %>
+    </div>
+
+    <!--  アバウトページへの誘導リンク -->
+    <div class="pt-4 border-top border-warning-subtle max-w-sm mx-auto">
+      <%= link_to about_path, class: "btn btn-link text-warning-emphasis fw-bold text-decoration-none bg-white py-2 px-4 rounded-pill shadow-sm" do %>
+        <i class="fa-solid fa-magnifying-glass me-1"></i> YARAKASHILOGについてもっと知る <i class="fa-solid fa-arrow-right ms-1"></i>
+      <% end %>
+    </div>
+
+  </div>
+</div>

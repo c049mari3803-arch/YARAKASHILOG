@@ -1,4 +1,15 @@
 Rails.application.routes.draw do
+  get "posts/create"
+  get "posts/destroy"
+  get "users/show"
+  root "pages#top"
+  get "about", to: "pages#about"
+  resource :session, only: [:new, :create, :destroy]
+  delete "logout", to: "sessions#destroy", as: :logout
+  resources :passwords, param: :token
+  resources :registrations, only: [:new, :create]
+  resources :users, only: [:show, :edit, :update]
+  resources :posts, only: [:new, :create, :destroy]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

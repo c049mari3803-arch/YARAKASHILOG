@@ -1,0 +1,138 @@
+<!-- ☀️ 薄いオレンジ色のシンプルヘッダー（ロゴのみ） -->
+<header class="py-3 border-bottom sticky-top shadow-sm mb-4" style="background-color: #ffedd5; border-color: #fed7aa !important;">
+  <div class="text-center">
+    <%= link_to root_path, class: "text-decoration-none fs-3 fw-black text-gradient-bright tracking-wider" do %>
+      💥 YARAKASHILOG
+    <% end %>
+  </div>
+</header>
+
+<!-- 💡 画面幅に関係なく横並びにする専用レイアウト -->
+<div style="display: flex; justify-content: center; align-items: flex-start; gap: 24px; max-width: 1150px; margin: 0 auto; padding: 0 16px 80px 16px;">
+  
+  <!-- 左側：サイドバー（横幅 260px 固定） -->
+  <aside style="width: 260px; flex-shrink: 0; position: sticky; top: 85px;">
+    <div class="d-flex flex-column gap-3">
+      
+      <!-- プロフィール＆マイページボタンカード -->
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <% if Current.user.avatar.attached? %>
+            <%= image_tag Current.user.avatar, class: "rounded-3 shadow-sm flex-shrink-0", style: "width: 50px; height: 50px; aspect-ratio: 1 / 1; object-fit: cover;" %>
+          <% else %>
+            <div class="rounded-3 bg-gradient-bright text-white d-flex align-items-center justify-content-center fw-black shadow-sm flex-shrink-0" style="width: 50px; height: 50px; font-size: 1.3rem;">
+          <%= Current.user.username.first.upcase %>
+            </div>
+          <% end %>
+          <div class="overflow-hidden">
+            <h6 class="fw-black text-dark mb-0 text-truncate"><%= Current.user.username %></h6>
+            <span class="small text-muted" style="font-size: 0.75rem;">ログイン中 ☀️</span>
+          </div>
+        </div>
+
+        <!-- 💡 マイページ＆ログアウトボタン -->
+        <div class="d-grid gap-2 pt-3 border-top">
+          <%= link_to user_path(Current.user), class: "btn btn-bright py-2 fw-black shadow-sm text-center" do %>
+            👤 マイページ
+          <% end %>
+          
+          <%= button_to "🚪 ログアウト", logout_path, method: :delete, form: { class: "d-grid m-0" }, class: "btn btn-light text-secondary fw-bold py-2 rounded-pill border" %>
+        </div>
+      </div>
+
+      <!-- 🔍 検索カード -->
+      <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+        <h6 class="fw-black text-dark mb-2 small">🔍 やらかしを検索</h6>
+        <%= form_with url: root_path, method: :get, local: true do |f| %>
+          <div class="input-group input-group-sm">
+            <%= f.text_field :q, value: params[:q], placeholder: "キーワード...", class: "form-control bg-light border-end-0 rounded-start-pill ps-3 shadow-none" %>
+            <button type="submit" class="btn btn-outline-bright rounded-end-pill px-3">
+              検索
+            </button>
+          </div>
+        <% end %>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- 中央：💥 タイムライン（最大幅 640px でど真ん中に配置＆文字大きめ＆薄い線区切り） -->
+  <main style="flex: 1; max-width: 640px; min-width: 320px;">
+    <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+      
+      <!-- タイムライン上部の見出し -->
+      <div class="px-4 py-3 border-bottom d-flex align-items-center justify-content-between" style="border-color: #f1f5f9 !important;">
+        <h5 class="fw-black text-dark m-0">みんなのやらかしタイムライン</h5>
+        <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2 fw-bold">新着順</span>
+      </div>
+
+      <!-- 投稿リスト（薄い線で区切る） -->
+      <% if @posts.any? %>
+        <% @posts.each do |post| %>
+          <div class="p-4 border-bottom" style="border-color: #cbd5e1 !important;">
+            <div class="d-flex gap-3">
+              
+              <!-- アイコン -->
+              <%= link_to user_path(post.user), class: "text-decoration-none flex-shrink-0" do %>
+                <% if post.user.avatar.attached? %>
+                  <%= image_tag post.user.avatar, class: "rounded-3 shadow-sm", style: "width: 54px; height: 54px; aspect-ratio: 1 / 1; object-fit: cover;" %>
+                <% else %>
+                  <div class="rounded-3 bg-gradient-bright text-white d-flex align-items-center justify-content-center fw-black shadow-sm" style="width: 54px; height: 54px; font-size: 1.4rem;">
+                  <%= post.user.username.first.upcase %>
+                  </div>
+                <% end %>
+              <% end %>
+
+
+              <div class="flex-grow-1">
+                <!-- 名前・時間・やらかし度 -->
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div>
+                    <%= link_to post.user.username, user_path(post.user), class: "fw-black text-dark text-decoration-none fs-5" %>
+                    <span class="text-muted small ms-2"><%= time_ago_in_words(post.created_at) %>前</span>
+                  </div>
+                  <% badge_class = post.severity.include?("大") ? "bg-danger text-white" : "bg-warning text-warning-emphasis" %>
+                  <span class="badge <%= badge_class %> fw-black px-3 py-2 rounded-3 fs-6">💥 <%= post.severity %></span>
+                </div>
+                
+                <!-- 📖 投稿本文（文字を大きく読みやすく！） -->
+                <p class="text-dark mb-3 fw-normal" style="font-size: 1.2rem; line-height: 1.7; white-space: pre-wrap;"><%= post.content %></p>
+                
+                <!-- リアクション＆削除ボタン -->
+                <div class="d-flex align-items-center justify-content-between fw-bold text-muted pt-1">
+                  <div class="d-flex gap-4 fs-6">
+                    <span>😂 笑って許す</span>
+                    <span>💪 元気出して！</span>
+                  </div>
+                  
+                  <% if post.user == Current.user %>
+                    <%= button_to "削除", post_path(post), method: :delete, form: { class: "d-inline m-0" }, class: "btn btn-link text-danger text-decoration-none p-0 small" %>
+                  <% end %>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="p-5 text-center text-muted">
+          <p class="fs-4 fw-bold mb-2">まだやらかしログがありません！</p>
+          <p class="fs-6 mb-0">左下の「＋」ボタンから、記念すべき最初のやらかしを投稿してみましょう！✨</p>
+        </div>
+      <% end %>
+
+    </div>
+  </main>
+
+  <!-- 右側のバランス用透明スペーサー（タイムラインを画面のど真ん中に保つため） -->
+  <div style="width: 260px; flex-shrink: 0;" class="d-none d-xl-block"></div>
+
+</div>
+
+<!-- ➕ 左下に固定されるプラスボタン（クリックで /posts/new に移動） -->
+<%= link_to new_post_path, style: "position: fixed; bottom: 30px; left: 30px; width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #ff781f 0%, #ffaf1a 100%); display: flex; align-items: center; justify-content: center; padding: 0; margin: 0; z-index: 1040; box-shadow: 0 8px 20px rgba(255, 120, 31, 0.35); text-decoration: none;", title: "やらかしを投稿する" do %>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; margin: 0;">
+    <line x1="12" y1="5" x2="12" y2="19"></line>
+    <line x1="5" y1="12" x2="19" y2="12"></line>
+  </svg>
+<% end %>

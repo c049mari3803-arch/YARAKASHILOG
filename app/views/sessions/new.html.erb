@@ -1,0 +1,51 @@
+<div class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
+  <div class="col-12 col-md-6 col-lg-5">
+    
+    <!-- トップに戻るリンク -->
+    <div class="text-center mb-4">
+      <%= link_to root_path, class: "text-decoration-none fs-3 fw-black text-gradient-bright" do %>
+        <i class="fa-solid fa-explosion me-1"></i> YARAKASHILOG
+      <% end %>
+    </div>
+
+    <div class="card border-0 shadow-lg rounded-4 p-4 p-sm-5 bg-white">
+      <div class="text-center mb-4">
+        <h2 class="fw-black text-dark mb-1">おかえりなさい！☀️</h2>
+        <p class="text-secondary small fw-medium">名前とパスワードを入力してログインしよう</p>
+      </div>
+
+      <% if alert = flash[:alert] %>
+        <div class="alert alert-danger border-0 rounded-3 p-3 mb-4 small fw-bold">
+          <i class="fa-solid fa-circle-exclamation me-1"></i> <%= alert %>
+        </div>
+      <% end %>
+
+      <%= form_with url: session_path, local: true do |f| %>
+        <!-- 👤 名前（ユーザー名）入力欄 -->
+        <div class="mb-3">
+          <%= f.label :username, "名前（ユーザー名）", class: "form-label small fw-black text-secondary mb-1" %>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 text-secondary"><i class="fa-solid fa-user"></i></span>
+            <%= f.text_field :username, required: true, autofocus: true, placeholder: "やらかし太郎", class: "form-control bg-light border-start-0 py-2.5" %>
+          </div>
+        </div>
+
+        <!-- 🔒 パスワード入力欄 -->
+        <div class="mb-4">
+          <%= f.label :password, "パスワード", class: "form-label small fw-black text-secondary mb-1" %>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 text-secondary"><i class="fa-solid fa-lock"></i></span>
+            <%= f.password_field :password, required: true, autocomplete: "current-password", placeholder: "パスワードを入力", class: "form-control bg-light border-start-0 py-2.5" %>
+          </div>
+        </div>
+
+        <%= f.submit "ログインする 🚀", class: "btn btn-bright btn-lg w-100 py-2.5 shadow-sm mb-3 cursor-pointer" %>
+      <% end %>
+
+      <div class="text-center pt-2">
+        <%= link_to "アカウントをお持ちでない方（新規登録）", new_registration_path, class: "small fw-bold text-warning-emphasis text-decoration-none" %>
+      </div>
+    </div>
+
+  </div>
+</div>

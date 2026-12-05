@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ようこそ YARAKASHILOG へ！</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    
+    <!-- Bootstrap 5 & Font Awesome 6 CDN -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <!-- ☀️ 明るいビタミンカラー専用カスタムCSS -->
+    <style>
+      body { 
+        background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%); 
+        color: #334155;
+        min-h-screen: 100vh;
+      }
+      .bg-gradient-bright {
+        background: linear-gradient(135deg, #ff781f 0%, #ffaf1a 100%);
+      }
+      .text-gradient-bright {
+        background: linear-gradient(135deg, #ff5100 0%, #ff9f00 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .btn-bright {
+        background: linear-gradient(135deg, #ff781f 0%, #ffaf1a 100%);
+        color: white; font-weight: 900; border: none; border-radius: 50px;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .btn-bright:hover { transform: scale(1.05); color: white; opacity: 0.95; box-shadow: 0 10px 20px rgba(255,120,31,0.2); }
+      .btn-outline-bright {
+        border: 2px solid #ff781f; color: #ff781f; font-weight: 900; border-radius: 50px;
+        transition: transform 0.2s; background: white;
+      }
+      .btn-outline-bright:hover { transform: scale(1.05); background: #fff5eb; color: #ff781f; }
+    </style>
+  </head>
+
+  <body class="d-flex align-items-center justify-content-center min-vh-100">
+    <div class="container">
+      <%= yield %>
+    </div>
+  </body>
+</html>

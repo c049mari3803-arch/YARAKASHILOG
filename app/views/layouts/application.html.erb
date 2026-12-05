@@ -1,25 +1,52 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Commu Route" %></title>
+    <title>YARAKASHILOG</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
-    <%= yield :head %>
-
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
-
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    
+    <!-- Bootstrap 5 (CSS & JS) & Font Awesome 6 CDN -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <script src="https://jsdelivr.net" defer></script>
+    
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+
+    <!-- ☀️ ビタミンカラー＆固定ボタン用共通CSS -->
+    <style>
+      body { background-color: #fffbeb; color: #334155; }
+      .bg-gradient-bright {
+        background: linear-gradient(135deg, #ff781f 0%, #ffaf1a 100%);
+      }
+      .text-gradient-bright {
+        background: linear-gradient(135deg, #ff5100 0%, #ff9f00 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .btn-bright {
+        background: linear-gradient(135deg, #ff781f 0%, #ffaf1a 100%);
+        color: white; font-weight: 900; border: none; border-radius: 50px;
+        transition: transform 0.2s;
+      }
+      .btn-bright:hover { transform: scale(1.05); color: white; opacity: 0.9; }
+      .btn-outline-bright {
+        border: 2px solid #ff781f; color: #ff781f; font-weight: 900; border-radius: 50px;
+        transition: transform 0.2s; background: white;
+      }
+      .btn-outline-bright:hover { transform: scale(1.05); background: #fff5eb; color: #ff781f; }
+      .floating-post-btn {
+        position: fixed;
+        bottom: 30px;
+        left: 30px;
+        width: 64px;
+        height: 64px;
+        z-index: 1040;
+        font-size: 1.6rem;
+        box-shadow: 0 8px 20px rgba(255, 120, 31, 0.35);
+      }
+    </style>
   </head>
 
   <body>

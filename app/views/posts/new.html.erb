@@ -1,0 +1,51 @@
+<div class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
+  <div class="col-12 col-md-8 col-lg-6">
+    
+    <!-- 戻るリンク -->
+    <div class="mb-3">
+      <%= link_to root_path, class: "text-decoration-none fw-bold text-secondary small" do %>
+        ← タイムラインに戻る
+      <% end %>
+    </div>
+
+    <!-- 投稿フォームカード -->
+    <div class="card border-0 shadow-lg rounded-4 p-4 p-sm-5 bg-white">
+      <div class="text-center mb-4">
+        <h2 class="fw-black text-gradient-bright mb-1"> やらかしを共有する</h2>
+        <p class="text-secondary small fw-medium">恥ずかしい失敗も、ここに書けばみんなの笑いと元気に変わる！</p>
+      </div>
+
+      <%= form_with model: @post, url: posts_path, local: true do |f| %>
+        
+        <!-- エラーメッセージ -->
+        <% if @post.errors.any? %>
+          <div class="alert alert-danger border-0 rounded-3 p-3 mb-4 small fw-bold">
+            <% @post.errors.full_messages.each do |message| %>
+              <div>エラー <%= message %></div>
+            <% end %>
+          </div>
+        <% end %>
+
+        <!--  本文入力エリア -->
+        <div class="mb-4">
+          <%= f.label :content, "どんなやらかしをしちゃった？", class: "form-label small fw-black text-secondary mb-2" %>
+          <%= f.text_area :content, required: true, autofocus: true, rows: 5, placeholder: "例：Zoom会議中、ミュートだと思って大熱唱してたら上司に全部聞かれてた...", class: "form-control bg-light border-0 rounded-3 p-3 fs-6 shadow-none", style: "resize: none;" %>
+        </div>
+
+        <!--  やらかし度選択 -->
+        <div class="mb-4">
+          <%= f.label :severity, "やらかし度を選択", class: "form-label small fw-black text-secondary mb-2" %>
+          <div class="bg-warning-subtle px-3 py-2.5 rounded-3 d-flex align-items-center justify-content-between">
+            <span class="small fw-bold text-warning-emphasis"> 深刻レベル：</span>
+            <%= f.select :severity, ["小（てへぺろ）", "中（やっちまった）", "大（時を戻したい）"], { selected: "中（やっちまった）" }, class: "form-select form-select-sm border-0 bg-transparent fw-black cursor-pointer shadow-none text-end", style: "width: auto; color: #ff5100;" %>
+          </div>
+        </div>
+
+        <!-- 投稿ボタン -->
+        <%= f.submit "ログを残す", class: "btn btn-bright btn-lg w-100 py-3 shadow-sm cursor-pointer" %>
+
+      <% end %>
+    </div>
+
+  </div>
+</div>
