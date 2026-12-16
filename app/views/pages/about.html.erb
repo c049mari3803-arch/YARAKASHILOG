@@ -1,2 +1,71 @@
-<h1>Pages#about</h1>
-<p>Find me in app/views/pages/about.html.erb</p>
+<header class="py-3 border-bottom sticky-top shadow-sm mb-5" style="background-color: #ffedd5; border-color: #fed7aa !important;">
+  <div class="text-center">
+    <%= link_to root_path, class: "text-decoration-none fs-3 fw-black text-gradient-bright tracking-wider" do %>
+      💥 YARAKASHILOG
+    <% end %>
+  </div>
+</header>
+
+<div class="container pb-5" style="max-width: 820px;">
+  <div class="card border-0 shadow-sm rounded-4 p-4 p-sm-5 bg-white text-center mb-4">
+    <div class="display-4 mb-3">🤣✨</div>
+    <h1 class="fw-black text-gradient-bright mb-3">YARAKASHILOG とは？</h1>
+    <p class="fs-5 fw-bold text-dark mb-3">
+      〜 ここでやらかしたことを笑い飛ばそう 〜
+    </p>
+    <p class="text-secondary mx-auto mb-0" style="max-width: 600px; line-height: 1.8; font-size: 1.05rem;">
+      仕事での凡ミス、日常のちょっとした勘違い、思い出すだけで顔が熱くなる失敗談…。<br>
+      ひとりで抱え込むと落ち込んでしまう「やらかし」も、ここに書いてみんなで笑い合えば<strong>最高のネタと元気</strong>に変わります！<br>
+      やらかしたって命までは取られません。今日も明るく前向きに生きましょう！☀️
+    </p>
+  </div>
+
+  <div class="row g-3 mb-5">
+    <div class="col-12 col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 text-center">
+        <div class="fs-1 mb-2">💥</div>
+        <h5 class="fw-black text-dark mb-2">1. やらかしを吐き出す</h5>
+        <p class="text-secondary small mb-0" style="line-height: 1.6;">
+          深刻度（小・中・大）を選んでエピソードを投稿！文字にして外に出すだけで心がスッと軽くなります。
+        </p>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 text-center">
+        <div class="fs-1 mb-2">😂</div>
+        <h5 class="fw-black text-dark mb-2">2. みんなで笑い飛ばす</h5>
+        <p class="text-secondary small mb-0" style="line-height: 1.6;">
+          他の人のやらかしを読んで「自分だけじゃないんだ！」と安心したり、思わず吹き出して元気をもらえます。
+        </p>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 text-center">
+        <div class="fs-1 mb-2">💪</div>
+        <h5 class="fw-black text-dark mb-2">3. 温かく励まし合う</h5>
+        <p class="text-secondary small mb-0" style="line-height: 1.6;">
+          失敗を責める人はここにはいません。「ドンマイ！」「元気出して！」のポジティブな空気でいっぱいです。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center">
+    <% if authenticated? %>
+      <%= link_to root_path, class: "btn btn-bright btn-lg px-5 py-3 shadow-sm" do %>
+        タイムラインに戻る 🏠
+      <% end %>
+    <% else %>
+      <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mx-auto" style="max-width: 480px;">
+        <%= link_to new_registration_path, class: "btn btn-bright btn-lg py-3 px-4 shadow-sm flex-fill" do %>
+          新しくはじめる 🚀
+        <% end %>
+        <%= link_to root_path, class: "btn btn-outline-bright btn-lg py-3 px-4 shadow-sm flex-fill" do %>
+          トップページへ戻る
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
